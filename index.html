@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ayub Kirimi · 22nd Birthday · Timeless Celebration</title>
+    <!-- Google Fonts + Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating confetti effect (decorative) */
+        body::before {
+            content: "🎂";
+            position: fixed;
+            font-size: 3rem;
+            top: 10%;
+            left: -20px;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatAround 20s infinite linear;
+        }
+        body::after {
+            content: "🎈";
+            position: fixed;
+            font-size: 4rem;
+            bottom: 5%;
+            right: -30px;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatAround 25s infinite reverse;
+        }
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -20px) rotate(10deg); }
+            100% { transform: translate(-10px, 10px) rotate(-5deg); }
+        }
+
+        /* main card */
+        .birthday-master {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(10, 25, 30, 0.82);
+            backdrop-filter: blur(16px);
+            border-radius: 4rem;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 215, 150, 0.25), 0 0 0 6px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 220, 150, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* cake & header section */
+        .hero {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .cake-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+            animation: bounceSoft 2s infinite ease;
+        }
+        @keyframes bounceSoft {
+            0%,100%{ transform: translateY(0); }
+            50%{ transform: translateY(-8px); }
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFE6B3, #f7c56e, #ffdd99);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.2rem 0 0.2rem;
+            letter-spacing: -0.5px;
+        }
+        .age-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #d4af3780;
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid #ffd966;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .birthdate {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            background: #1f3b2c60;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+
+        /* what i wish him - personal message (ex but meaningful) */
+        .wish-block {
+            background: linear-gradient(120deg, #0f272f, #08212b);
+            padding: 1.4rem 1.5rem;
+            border-radius: 2rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid #f5b642;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .wish-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: #fad47c;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .wish-text {
+            line-height: 1.6;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #fef3db;
+        }
+        .wish-text span {
+            color: #ffda88;
+            font-weight: 600;
+        }
+
+        /* countdown timer */
+        .countdown-area {
+            background: #02101660;
+            border-radius: 2rem;
+            padding: 1rem 0.8rem;
+            margin: 1.2rem 0;
+            text-align: center;
+            border: 1px solid #ffcf7a55;
+        }
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0.8rem 0;
+        }
+        .time-box {
+            background: #03141c;
+            padding: 0.7rem 0.2rem;
+            min-width: 85px;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+        .time-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: #ffdc97;
+            line-height: 1;
+        }
+        .time-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* birthday ringtones section */
+        .ringtones-section {
+            margin: 1.6rem 0 1.2rem;
+        }
+        .section-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #f5b642;
+            padding-left: 16px;
+        }
+        .ringtone-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+        .ring-card {
+            background: #1e3a42;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 100px;
+            font-weight: 600;
+            color: #fae9c2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 6px black;
+        }
+        .ring-card i {
+            font-size: 1rem;
+        }
+        .ring-card:hover, .ring-card.active-ring {
+            background: #f5b642;
+            color: #1a2f2f;
+            transform: scale(0.96);
+            box-shadow: 0 0 12px #ffcf7a;
+        }
+        .audio-player {
+            background: #0c1e26cc;
+            border-radius: 2rem;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 5px;
+        }
+        .current-ring-label {
+            background: #00000060;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+        audio {
+            height: 40px;
+            border-radius: 30px;
+            filter: drop-shadow(0 2px 4px black);
+        }
+
+        /* cake decoration + additional flair */
+        .cake-deco {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.2rem 0 0.5rem;
+            font-size: 2rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        /* designer footer */
+        .designer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            border-top: 1px solid #ffcf7a60;
+            padding-top: 1rem;
+            opacity: 0.8;
+            letter-spacing: 0.6px;
+        }
+
+        @media (max-width: 580px) {
+            .birthday-master {
+                padding: 1.3rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .time-number {
+                font-size: 1.7rem;
+            }
+            .time-box {
+                min-width: 65px;
+            }
+            .ring-card {
+                padding: 6px 16px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="birthday-master">
+    <!-- Cake + Hero Header -->
+    <div class="hero">
+        <div class="cake-icon">🎂🍰🎂</div>
+        <h1>Ayub Kirimi</h1>
+        <div class="age-badge">
+            <i class="fas fa-star"></i> 22nd Birthday <i class="fas fa-star"></i>
+        </div>
+        <div class="birthdate">
+            <i class="fas fa-calendar-alt"></i> born 22 April 2004 · turning 22 today
+        </div>
+    </div>
+
+    <!-- What I wish him (ex but sincere) -->
+    <div class="wish-block">
+        <div class="wish-title">
+            <i class="fas fa-heart" style="color: #ffb347;"></i> What I wish you, Ayub
+        </div>
+        <div class="wish-text">
+            Even though our paths went separate ways, I still carry respect for the moments we shared.  
+            <span>✨ I wish you clarity, bold dreams, and a heart that stays whole.</span>  
+            May the next chapter of your life overflow with genuine connections, success that surprises you,  
+            and a love that feels effortless. At 22, may you outgrow what hurt you and welcome what truly heals you.  
+            <i class="fas fa-cake-candles"></i> Happy birthday — from someone who once knew your soul and still wishes you well.
+        </div>
+    </div>
+
+    <!-- TIME COUNTDOWN until end of his birthday (22 April 23:59:59) -->
+    <div class="countdown-area">
+        <div style="font-weight: 600; margin-bottom: 6px;"><i class="fas fa-hourglass-half"></i> countdown to birthday magic <i class="fas fa-hourglass-half"></i></div>
+        <div class="timer-grid" id="countdownGrid">
+            <div class="time-box"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+            <div class="time-box"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
+            <div class="time-box"><div class="time-number" id="minutes">00</div><div class="time-label">Mins</div></div>
+            <div class="time-box"><div class="time-number" id="seconds">00</div><div class="time-label">Secs</div></div>
+        </div>
+        <div style="font-size: 0.7rem;">⌛ celebrating your 22nd orbit until midnight ⌛</div>
+    </div>
+
+    <!-- BIRTHDAY RINGTONES (with audio) -->
+    <div class="ringtones-section">
+        <div class="section-label">
+            <i class="fas fa-music"></i> birthday ringtones · pick your melody
+        </div>
+        <div class="ringtone-buttons" id="ringtoneContainer">
+            <button class="ring-card" data-ring="0">🎵 "Happy Birthday Groove"</button>
+            <button class="ring-card" data-ring="1">🎈 "Celebration Bells"</button>
+            <button class="ring-card" data-ring="2">🎂 "Golden Memories"</button>
+            <button class="ring-card" data-ring="3">🌟 "22 & Free"</button>
+        </div>
+        <div class="audio-player">
+            <div class="current-ring-label" id="nowPlayingLabel">🔔 tap a ringtone</div>
+            <audio id="birthdayRingtone" controls preload="metadata">
+                <source src="" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+        <div style="font-size: 0.7rem; text-align: center; margin-top: 8px;">🎁 each ringtone carries a wish — press play & let it echo</div>
+    </div>
+
+    <!-- CAKE DECORATION + extra well wishes -->
+    <div class="cake-deco">
+        <span>🎂</span> <span style="font-size: 1.8rem;">✨🎈✨</span> <span>🍰</span>
+        <span style="font-family: monospace;">22 candles · 22 wishes</span>
+        <span>🧁</span>
+    </div>
+
+    <div class="designer">
+        🖤 developed & designed with intention by <strong>CPA Shirleen Gatwiri</strong> 🖤<br>
+        “some chapters end, but the respect for the story remains — happy 22nd, Ayub.”
+    </div>
+</div>
+
+<script>
+    (function(){
+        // --------------------------------------------------------------
+        // 1) COUNTDOWN : target April 22, 23:59:59 current year (or next if passed)
+        // --------------------------------------------------------------
+        function getTargetEnd() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let target = new Date(currentYear, 3, 22, 23, 59, 59); // month 3 = April
+            // if current date is after April 22 this year, set next year's April 22
+            if (now > target && (now.getMonth() > 3 || (now.getMonth() === 3 && now.getDate() > 22))) {
+                target = new Date(currentYear + 1, 3, 22, 23, 59, 59);
+            }
+            // edge: exactly April 22 but after 23:59 -> next year
+            if (now > target && now.getMonth() === 3 && now.getDate() === 22) {
+                target = new Date(currentYear + 1, 3, 22, 23, 59, 59);
+            }
+            return target;
+        }
+
+        let targetTime = getTargetEnd();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+
+            if (distance < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                const countDiv = document.querySelector('.countdown-area');
+                if (!document.getElementById('finalNote')) {
+                    const note = document.createElement('div');
+                    note.id = 'finalNote';
+                    note.style.marginTop = '10px';
+                    note.style.fontWeight = '500';
+                    note.style.color = '#ffda88';
+                    note.innerText = '✨ The birthday countdown wrapped — but your 22nd year shines on! ✨';
+                    document.querySelector('.countdown-area .timer-grid').after(note);
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000*60*60*24));
+            const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+            const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+            const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+            document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // --------------------------------------------------------------
+        // 2) BIRTHDAY RINGTONES : using high-quality royalty-free / Pixabay music CC0
+        // each ringtone is a short cheerful melody that matches birthday mood.
+        // --------------------------------------------------------------
+        const ringtones = [
+            { name: "🎵 Happy Birthday Groove · cheerful", url: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1b6f0b9f0e.mp3?filename=happy-birthday-135280.mp3" },
+            { name: "🎈 Celebration Bells · festive", url: "https://cdn.pixabay.com/download/audio/2022/03/17/audio_f9e9b1f3b0.mp3?filename=celebration-fanfare-144508.mp3" },
+            { name: "🎂 Golden Memories · soft piano", url: "https://cdn.pixabay.com/download/audio/2022/10/25/audio_0afb1b3b69.mp3?filename=hopeful-piano-190010.mp3" },
+            { name: "🌟 22 & Free · uplifting", url: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808f0b6c9.mp3?filename=upbeat-hope-113203.mp3" }
+        ];
+
+        const audioPlayer = document.getElementById('birthdayRingtone');
+        const nowPlayingSpan = document.getElementById('nowPlayingLabel');
+        let activeRingIndex = 0;
+
+        function setActiveRingButton(index) {
+            const allButtons = document.querySelectorAll('.ring-card');
+            allButtons.forEach((btn, i) => {
+                if (i === index) btn.classList.add('active-ring');
+                else btn.classList.remove('active-ring');
+            });
+        }
+
+        function loadRingtone(index) {
+            if (index < 0 || index >= ringtones.length) return;
+            activeRingIndex = index;
+            const ring = ringtones[index];
+            audioPlayer.src = ring.url;
+            audioPlayer.load();
+            nowPlayingSpan.innerHTML = `🔔 ${ring.name}`;
+            setActiveRingButton(index);
+        }
+
+        // attach click to ringtone buttons
+        const ringBtns = document.querySelectorAll('.ring-card');
+        ringBtns.forEach((btn, idx) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadRingtone(idx);
+                // attempt to play after user gesture
+                audioPlayer.play().catch(err => console.log("playback requires interaction"));
+                // show small floating wish toast
+                showRingWish(idx);
+            });
+        });
+
+        // load default ringtone (first)
+        loadRingtone(0);
+
+        // optional: personalized wishes per ringtone
+        const ringWishMessages = [
+            "🎂 Ringing in your 22nd with pure joy — may this year sing for you!",
+            "🎈 Celebration vibe: may every day feel like a festivity!",
+            "🍰 Golden memories: even distant roads deserve respect. Wishing you peace.",
+            "🌟 22 and limitless — go chase what sets your soul on fire."
+        ];
+
+        function showRingWish(index) {
+            let toast = document.getElementById('dynamicToastRing');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'dynamicToastRing';
+                toast.style.position = 'fixed';
+                toast.style.bottom = '20px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.backgroundColor = '#0f282fe6';
+                toast.style.backdropFilter = 'blur(12px)';
+                toast.style.color = '#ffeaC4';
+                toast.style.padding = '10px 22px';
+                toast.style.borderRadius = '50px';
+                toast.style.fontSize = '0.85rem';
+                toast.style.fontWeight = '500';
+                toast.style.zIndex = '999';
+                toast.style.border = '1px solid #ffcf7a';
+                toast.style.whiteSpace = 'nowrap';
+                toast.style.fontFamily = "'Inter', sans-serif";
+                document.body.appendChild(toast);
+            }
+            toast.innerText = ringWishMessages[index];
+            toast.style.display = 'block';
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if(toast) toast.style.display = 'none';
+                }, 400);
+            }, 2800);
+        }
+
+        // bonus: cake decoration animation & check if today is April 22, add extra message
+        const today = new Date();
+        if (today.getMonth() === 3 && today.getDate() === 22) {
+            const wishBlockDiv = document.querySelector('.wish-block');
+            if (wishBlockDiv) {
+                const birthdayTag = document.createElement('div');
+                birthdayTag.style.marginTop = '12px';
+                birthdayTag.style.fontSize = '0.9rem';
+                birthdayTag.style.fontWeight = 'bold';
+                birthdayTag.style.background = '#f5b64230';
+                birthdayTag.style.padding = '6px 12px';
+                birthdayTag.style.borderRadius = '40px';
+                birthdayTag.style.textAlign = 'center';
+                birthdayTag.innerHTML = '<i class="fas fa-gift"></i> TODAY IS YOUR DAY! HAPPY 22ND AYUB <i class="fas fa-gift"></i>';
+                wishBlockDiv.appendChild(birthdayTag);
+            }
+            const ageBadge = document.querySelector('.age-badge');
+            if(ageBadge) ageBadge.style.background = "#f7cf7a70";
+        }
+
+        // re-sync target time after midnight or if day passes
+        setInterval(() => {
+            const freshTarget = getTargetEnd();
+            if (freshTarget.getTime() !== targetTime.getTime()) {
+                targetTime = freshTarget;
+                updateTimer();
+            }
+        }, 60000);
+
+        // cake decor interaction: add sparkles on click
+        const cakeDecor = document.querySelector('.cake-deco');
+        if(cakeDecor) {
+            cakeDecor.style.cursor = 'pointer';
+            cakeDecor.addEventListener('click', () => {
+                const tempMsg = document.createElement('div');
+                tempMsg.innerText = '🎂 22 candles burning bright! 🎂';
+                tempMsg.style.position = 'fixed';
+                tempMsg.style.bottom = '40%';
+                tempMsg.style.left = '50%';
+                tempMsg.style.transform = 'translateX(-50%)';
+                tempMsg.style.backgroundColor = '#000000aa';
+                tempMsg.style.padding = '8px 18px';
+                tempMsg.style.borderRadius = '50px';
+                tempMsg.style.color = '#ffde9e';
+                tempMsg.style.fontSize = '0.9rem';
+                tempMsg.style.zIndex = '1000';
+                tempMsg.style.backdropFilter = 'blur(8px)';
+                document.body.appendChild(tempMsg);
+                setTimeout(() => tempMsg.remove(), 1600);
+            });
+        }
+    })();
+</script>
+</body>
+</html>
